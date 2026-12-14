@@ -26,7 +26,11 @@ def get_engine():
         database=cfg["dbname"],
         query={"sslmode": "require"},
     )
-    return create_engine(url, pool_pre_ping=True)
+    return create_engine(
+        url,
+        pool_pre_ping=True,
+        connect_args={"connect_timeout": 10},
+    )
 
 
 @st.cache_data(ttl=60)
